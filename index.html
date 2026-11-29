@@ -890,119 +890,230 @@
       </div>
     </section>
 
-    <!-- ==================== KEY FEATURES SECTION (HEADER & CARDS + VIDEO IN THIS PANEL) ==================== -->
+    <!-- ==================== KEY FEATURES CAROUSEL (SIDE-BY-SIDE CARDS LIKE SETUP GUIDE) ==================== -->
     <section id="keyFeaturesSection" class="outer-card p-5 sm:p-6 space-y-5">
-      <div>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 dark:bg-[#131a42] text-[11px] font-extrabold uppercase tracking-wider text-[#7701e4] dark:text-purple-300 border border-purple-200/80 dark:border-purple-700/60">
-          Key Features
-        </span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white tracking-tight mt-2">
-          Built Around Your Premiere Pro Timeline
-        </h2>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 dark:bg-[#131a42] text-[11px] font-extrabold uppercase tracking-wider text-[#7701e4] dark:text-purple-300 border border-purple-200/80 dark:border-purple-700/60">
+            Key Features
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white tracking-tight mt-2">
+            Built Around Your Premiere Pro Timeline
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <span id="featCarouselCounter" class="text-[11px] font-mono-code font-bold text-[#64748B] dark:text-slate-300 px-3 py-1 rounded-full bg-purple-50 dark:bg-[#131a42] border border-purple-200/80 dark:border-purple-700/60">
+            01 – 03 / 06
+          </span>
+          <button type="button" onclick="prevFeaturePage()" aria-label="Previous Features" class="w-8 h-8 rounded-xl bg-white/95 dark:bg-[#070a1c] border border-purple-200/80 dark:border-purple-800/70 text-slate-700 dark:text-slate-200 hover:border-[#8609fb] hover:text-[#7701e4] dark:hover:text-[#c084fc] flex items-center justify-center transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button type="button" onclick="nextFeaturePage()" aria-label="Next Features" class="w-8 h-8 rounded-xl bg-white/95 dark:bg-[#070a1c] border border-purple-200/80 dark:border-purple-800/70 text-slate-700 dark:text-slate-200 hover:border-[#8609fb] hover:text-[#7701e4] dark:hover:text-[#c084fc] flex items-center justify-center transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Side: Feature Copy, Bullet List & Feature Cards (6 Cols) -->
-        <div class="lg:col-span-6 space-y-4">
-          <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-white">
-            Download Videos from <span class="text-[#7701e4] dark:text-[#c084fc]">Popular Websites</span>
-          </h3>
+      <!-- Side-by-Side 3-Box Feature Carousel (Isolated from Hero Carousel) -->
+      <div id="featureCarouselContainer" class="carousel-stage" onmouseenter="pauseFeatureAuto()" onmouseleave="resumeFeatureAuto()">
 
-          <p class="text-xs sm:text-sm text-[#64748B] dark:text-[#CBD5E1] leading-relaxed font-medium">
-            Built for fast timeline workflows in Adobe Premiere Pro: inspect thumbnails and available resolutions before downloading, preview clips with frame-accurate section trimming, queue up to 10 links or search images directly in-panel, and import ready-to-edit media with pause, resume, and stop controls.
-          </p>
-
-          <ul class="space-y-2 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-slate-200">
-            <li class="flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#8609fb] shrink-0"></span>
-              <span>Download videos, audio, and images directly inside Premiere Pro</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#8609fb] shrink-0"></span>
-              <span>MP4 / MOV / WAV / MP3 support with preview &amp; section trimming</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#8609fb] shrink-0"></span>
-              <span>Batch queue (up to 10 links) &amp; instant import into Premiere Pro</span>
-            </li>
-          </ul>
-
-          <div class="inner-well-alt p-3.5 space-y-3">
-            <div class="floating-pill-card p-3.5 space-y-1">
-              <div class="text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-white flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#8609fb]"></span>
-                <span>Supported Platforms &amp; Image Search</span>
+        <!-- Page 1: Features 01, 02, 03 Side-by-Side -->
+        <div class="feat-page-slide" data-feat-page="0" style="display: block;">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Feature 01 Card -->
+            <div class="inner-well-grad p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/95 dark:bg-[#0d122e] text-[11px] font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300 border border-purple-200/70 dark:border-purple-700/60 shadow-sm">Feature 1</span>
+                <span class="w-8 h-8 rounded-xl btn-gradient flex items-center justify-center text-xs font-mono-code font-extrabold">01</span>
               </div>
-              <p class="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
-                Fetch single links or up to 10 batch URLs at once, or search and download images directly into your project workflow.
-              </p>
+
+              <div class="floating-pill-card p-3 space-y-2 text-left">
+                <div class="flex items-center justify-between text-[8px] font-mono-code font-bold text-[#7701e4] dark:text-[#c084fc]">
+                  <span>LINK METADATA</span>
+                  <span>YT &bull; IG &bull; X &bull; TT</span>
+                </div>
+                <div class="rounded-lg border border-purple-200/80 dark:border-purple-700/60 bg-purple-50/70 dark:bg-[#131a42] px-2.5 py-1.5 text-[9px] font-mono-code font-bold text-[#0F172A] dark:text-white truncate">
+                  https://youtu.be/... &rarr; Fetch
+                </div>
+                <div class="flex items-center justify-between text-[8px] font-mono-code text-emerald-600 dark:text-emerald-400 font-bold">
+                  <span>&#10003; Thumbnail &amp; Duration</span>
+                  <span>Max: 2160p</span>
+                </div>
+              </div>
+
+              <div class="floating-pill-card p-4 space-y-1.5 flex-1">
+                <h3 class="text-sm font-extrabold text-[#0F172A] dark:text-white">Multi-Platform Link Fetch</h3>
+                <p class="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  Paste URLs from YouTube, Instagram, LinkedIn, Facebook, TikTok, or X to inspect thumbnails, duration, and max resolution inside Premiere Pro.
+                </p>
+              </div>
             </div>
 
-            <div class="floating-pill-card p-3.5 space-y-1">
-              <div class="text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-white flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#8609fb]"></span>
-                <span>Instant Import &amp; Timeline Ready</span>
+            <!-- Feature 02 Card -->
+            <div class="inner-well-alt p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/95 dark:bg-[#0d122e] text-[11px] font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300 border border-purple-200/70 dark:border-purple-700/60 shadow-sm">Feature 2</span>
+                <span class="w-8 h-8 rounded-xl btn-gradient flex items-center justify-center text-xs font-mono-code font-extrabold">02</span>
               </div>
-              <p class="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
-                Assets import directly into your project ready for one-click playhead insertion without leaving Adobe Premiere Pro.
-              </p>
+
+              <div class="floating-pill-card p-3 space-y-2 text-left">
+                <div class="flex items-center justify-between text-[8px] font-mono-code font-bold">
+                  <span class="text-[#7701e4] dark:text-[#c084fc]">SECTION CUT</span>
+                  <span class="text-[#0F172A] dark:text-white">00:01:15 &ndash; 00:02:40</span>
+                </div>
+                <div class="h-3 rounded-md bg-purple-100 dark:bg-[#131a42] border border-[#8609fb] p-0.5 flex items-center">
+                  <div class="w-2/3 h-full rounded-sm btn-gradient"></div>
+                </div>
+                <div class="flex items-center justify-between text-[8px] font-mono-code text-slate-500 dark:text-slate-400">
+                  <span>In-Panel Proxy Preview</span>
+                  <span>HH:MM:SS</span>
+                </div>
+              </div>
+
+              <div class="floating-pill-card p-4 space-y-1.5 flex-1">
+                <h3 class="text-sm font-extrabold text-[#0F172A] dark:text-white">Proxy Preview &amp; Section Cut</h3>
+                <p class="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  Watch a lightweight preview inside the panel and trim exact <strong>HH:MM:SS</strong> start and end ranges before downloading to your project.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 03 Card -->
+            <div class="inner-well-grad p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/95 dark:bg-[#0d122e] text-[11px] font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300 border border-purple-200/70 dark:border-purple-700/60 shadow-sm">Feature 3</span>
+                <span class="w-8 h-8 rounded-xl btn-gradient flex items-center justify-center text-xs font-mono-code font-extrabold">03</span>
+              </div>
+
+              <div class="floating-pill-card p-3 space-y-2 text-left">
+                <div class="flex items-center justify-between text-[8px] font-mono-code font-bold">
+                  <span class="text-[#7701e4] dark:text-[#c084fc]">BATCH QUEUE</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">Up to 10 Links</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1 text-center text-[8px] font-extrabold">
+                  <span class="py-1 rounded bg-purple-50 dark:bg-[#131a42] border border-purple-200/80 dark:border-purple-700/60 text-[#0F172A] dark:text-white">Pause</span>
+                  <span class="py-1 rounded bg-purple-50 dark:bg-[#131a42] border border-purple-200/80 dark:border-purple-700/60 text-[#7701e4] dark:text-[#c084fc]">Resume</span>
+                  <span class="py-1 rounded bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-700/60 text-rose-600 dark:text-rose-300">Stop</span>
+                </div>
+                <div class="text-[8px] font-mono-code text-slate-500 dark:text-slate-400 truncate">
+                  Real-time speed, progress % &amp; ETA
+                </div>
+              </div>
+
+              <div class="floating-pill-card p-4 space-y-1.5 flex-1">
+                <h3 class="text-sm font-extrabold text-[#0F172A] dark:text-white">Batch Queue &amp; Live Controls</h3>
+                <p class="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  Queue up to <strong>10 links</strong> at once with live speed and ETA readouts plus instant Pause, Resume, and Stop download controls.
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Side: Panel Containing the Looping Video (6 Cols) -->
-        <div class="lg:col-span-6">
-          <div class="inner-well-grad p-3.5 sm:p-4">
-            <div class="ext-shell p-4 space-y-3">
-              <div class="flex items-center justify-between border-b border-purple-900/50 pb-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg ext-grad-bar text-white text-[11px] font-black flex items-center justify-center shadow">X</span>
-                  <span class="text-xs font-extrabold text-white">All in one Downloader</span>
-                </div>
-                <span class="text-[9px] font-mono-code font-bold text-emerald-400">Engine Ready</span>
+        <!-- Page 2: Features 04, 05, 06 Side-by-Side -->
+        <div class="feat-page-slide" data-feat-page="1" style="display: none;">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Feature 04 Card -->
+            <div class="inner-well-alt p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/95 dark:bg-[#0d122e] text-[11px] font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300 border border-purple-200/70 dark:border-purple-700/60 shadow-sm">Feature 4</span>
+                <span class="w-8 h-8 rounded-xl btn-gradient flex items-center justify-center text-xs font-mono-code font-extrabold">04</span>
               </div>
 
-              <!-- Looping Video Slot Inside This Panel -->
-              <div class="ext-card p-2 space-y-2">
-                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-[#070311] border border-purple-700/45 flex items-center justify-center">
-                  <video id="panelLoopVideo" class="w-full h-full object-cover" autoplay loop muted playsinline controls poster="">
-                  </video>
-
-                  <div id="panelVideoOverlay" class="w-full h-full p-3 flex flex-col justify-between bg-gradient-to-br from-[#120726] via-[#0b0517] to-[#190933]">
-                    <div class="space-y-1">
-                      <div class="text-[9px] font-bold text-purple-200/85">Paste Video URL</div>
-                      <div class="ext-input px-2.5 py-1.5 text-[9px] font-mono-code text-purple-100 truncate">
-                        https://youtube.com/watch?v=xentro-timeline-demo
-                      </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <button type="button" onclick="simulatePanelDemoPlay()" class="px-3 py-1 rounded-lg ext-grad-bar text-[9px] font-extrabold text-white shadow cursor-pointer">
-                        Download
-                      </button>
-                      <span class="px-2.5 py-1 rounded-lg ext-input text-[9px] font-bold text-purple-100">
-                        Pause / Resume / Stop
-                      </span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-1.5 text-[9px] font-mono-code">
-                      <div class="ext-input px-2.5 py-1 font-bold text-white truncate">MP4 / MOV / WAV / MP3</div>
-                      <div class="ext-input px-2.5 py-1 font-bold text-[#c52b89] truncate">Up to 4K (2160p)</div>
-                    </div>
-
-                    <div class="ext-card px-2.5 py-1.5 flex items-center justify-between gap-2">
-                      <span id="panelDemoStatusText" class="text-[9px] font-mono-code font-bold text-emerald-400 truncate">
-                        &#10003; Ready for Timeline Insert
-                      </span>
-                      <button type="button" onclick="showToast('Inserted into Premiere Pro timeline')" class="px-2.5 py-0.5 rounded-md ext-grad-bar text-[9px] font-extrabold text-white cursor-pointer shrink-0">
-                        Insert
-                      </button>
-                    </div>
-                  </div>
+              <div class="floating-pill-card p-3 space-y-2 text-left">
+                <div class="flex items-center justify-between text-[8px] font-mono-code font-bold">
+                  <span class="text-[#7701e4] dark:text-[#c084fc]">FORMATS &amp; 4K</span>
+                  <span class="text-[#0F172A] dark:text-white">144p &ndash; 2160p</span>
                 </div>
+                <div class="grid grid-cols-4 gap-1 text-center text-[8px] font-mono-code font-extrabold">
+                  <span class="py-1 rounded bg-purple-50 dark:bg-[#131a42] border border-purple-200/80 dark:border-purple-700/60 text-[#7701e4] dark:text-[#c084fc]">MP4</span>
+                  <span class="py-1 rounded bg-purple-50 dark:bg-[#131a42] border border-purple-200/80 dark:border-purple-700/60 text-[#7701e4] dark:text-[#c084fc]">MOV</span>
+                  <span class="py-1 rounded bg-purple-50 dark:bg-[#131a42] border border-purple-200/80 dark:border-purple-700/60 text-[#0F172A] dark:text-white">WAV</span>
+                  <span class="py-1 rounded bg-purple-50 dark:bg-[#131a42] border border-purple-200/80 dark:border-purple-700/60 text-[#0F172A] dark:text-white">MP3</span>
+                </div>
+                <div class="text-[8px] font-mono-code text-slate-500 dark:text-slate-400 truncate">
+                  H.264 + AAC &bull; ProRes/Alpha &bull; 48kHz
+                </div>
+              </div>
+
+              <div class="floating-pill-card p-4 space-y-1.5 flex-1">
+                <h3 class="text-sm font-extrabold text-[#0F172A] dark:text-white">Editor-Ready 4K Formats</h3>
+                <p class="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  Export up to <strong>4K (2160p)</strong> in MP4, MOV (with alpha when present), Video-Only, WAV (48kHz), or MP3 (320kbps).
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 05 Card -->
+            <div class="inner-well-grad p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/95 dark:bg-[#0d122e] text-[11px] font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300 border border-purple-200/70 dark:border-purple-700/60 shadow-sm">Feature 5</span>
+                <span class="w-8 h-8 rounded-xl btn-gradient flex items-center justify-center text-xs font-mono-code font-extrabold">05</span>
+              </div>
+
+              <div class="floating-pill-card p-3 space-y-2 text-left">
+                <div class="flex items-center justify-between text-[8px] font-mono-code font-bold">
+                  <span class="text-[#7701e4] dark:text-[#c084fc]">IMAGE SEARCH</span>
+                  <span class="text-[#0F172A] dark:text-white">JPG &bull; PNG &bull; WEBP</span>
+                </div>
+                <div class="rounded-lg border border-purple-200/80 dark:border-purple-700/60 bg-purple-50/70 dark:bg-[#131a42] px-2.5 py-1.5 text-[9px] font-extrabold text-[#7701e4] dark:text-white truncate">
+                  Search Grid or Direct Image URL
+                </div>
+                <div class="text-[8px] font-mono-code text-slate-500 dark:text-slate-400 truncate">
+                  1-click download into your project
+                </div>
+              </div>
+
+              <div class="floating-pill-card p-4 space-y-1.5 flex-1">
+                <h3 class="text-sm font-extrabold text-[#0F172A] dark:text-white">Image Search &amp; URL Import</h3>
+                <p class="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  Browse reference images in a grid with resolution badges or paste any direct image URL to download straight into your project.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 06 Card -->
+            <div class="inner-well-alt p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/95 dark:bg-[#0d122e] text-[11px] font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300 border border-purple-200/70 dark:border-purple-700/60 shadow-sm">Feature 6</span>
+                <span class="w-8 h-8 rounded-xl btn-gradient flex items-center justify-center text-xs font-mono-code font-extrabold">06</span>
+              </div>
+
+              <div class="floating-pill-card p-3 space-y-2 text-left">
+                <div class="flex items-center justify-between text-[8px] font-mono-code font-bold">
+                  <span class="text-emerald-600 dark:text-emerald-400">&#10003; Xentro Assets Bin</span>
+                  <span class="text-[#7701e4] dark:text-[#c084fc]">Playhead</span>
+                </div>
+                <div class="py-1.5 px-3 rounded-lg btn-gradient text-center text-[9px] font-extrabold text-white">
+                  Insert to Timeline
+                </div>
+                <div class="text-[8px] font-mono-code text-slate-500 dark:text-slate-400 truncate">
+                  Saved in project Xentro_Assets/
+                </div>
+              </div>
+
+              <div class="floating-pill-card p-4 space-y-1.5 flex-1">
+                <h3 class="text-sm font-extrabold text-[#0F172A] dark:text-white">Auto Bin &amp; Playhead Insert</h3>
+                <p class="text-xs text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  Auto-imports files into the <strong>Xentro Assets</strong> bin in Premiere Pro and drops clips onto your sequence at the playhead in one click.
+                </p>
               </div>
             </div>
           </div>
+        </div>
+
+      </div>
+
+      <!-- Feature Carousel Footer Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <div id="featCarouselCaption" class="text-xs font-extrabold text-[#0F172A] dark:text-white truncate">
+          Features 01–03: Link Fetch, Proxy Preview &amp; Section Cut, and Batch Queue
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0" role="tablist" aria-label="Key Features Pages">
+          <button type="button" onclick="goToFeaturePage(0)" class="feat-page-dot w-7 h-2 rounded-full bg-[#7701e4] transition-all cursor-pointer" aria-label="Features 1 to 3"></button>
+          <button type="button" onclick="goToFeaturePage(1)" class="feat-page-dot w-2.5 h-2 rounded-full bg-purple-300/60 dark:bg-purple-800/80 transition-all cursor-pointer" aria-label="Features 4 to 6"></button>
         </div>
       </div>
     </section>
@@ -1116,60 +1227,127 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto items-stretch">
         <!-- Trial Card -->
         <div class="inner-well-grad p-6 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div>
-              <div class="text-sm font-extrabold text-[#0F172A] dark:text-white">Trial Access</div>
-              <div class="text-3xl font-black text-[#7701e4] dark:text-[#c084fc] mt-1">Trial Plan</div>
-              <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Test the panel workflow inside Adobe Premiere Pro</p>
+          <div class="space-y-5">
+            <div class="flex items-start justify-between gap-2 min-h-[76px]">
+              <div>
+                <div class="text-sm font-extrabold text-[#0F172A] dark:text-white">Trial Access</div>
+                <div class="text-3xl font-black text-[#7701e4] dark:text-[#c084fc] mt-1">Trial Plan</div>
+                <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Test the panel workflow inside Adobe Premiere Pro</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#070a1c] border border-purple-200/80 dark:border-purple-700/60 text-[#7701e4] dark:text-purple-300 text-[10px] font-extrabold uppercase shrink-0">90 Days</span>
             </div>
 
-            <ul class="space-y-2 text-xs font-semibold text-[#0F172A] dark:text-slate-200">
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Single link fetch, preview &amp; section cut</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Batch queue (up to 10 links)</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Google image search &amp; direct download</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>MP4 / MOV / WAV / MP3 up to 4K (2160p)</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Pause, resume, stop &amp; insert into timeline</span></li>
-              <li class="flex items-center gap-2 text-red-600 dark:text-red-400 font-extrabold pt-0.5">
-                <span class="text-red-600 dark:text-red-400 font-black">&#10007;</span>
-                <span>90 days trail period</span>
+            <ul class="space-y-2.5 text-xs font-semibold text-[#0F172A] dark:text-slate-200 border-t border-purple-200/60 dark:border-purple-800/50 pt-4">
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-red-500 dark:text-red-400 font-black shrink-0">&#10005;</span>
+                <span class="text-slate-400 dark:text-slate-500"><span class="line-through">Unlimited usage</span> <span class="px-1.5 py-0.5 rounded bg-red-500/15 border border-red-500/40 font-extrabold text-red-600 dark:text-red-400">(90 days trial period)</span></span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Single link metadata &amp; thumbnail fetch</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>In-panel proxy preview &amp; section cut trimmer</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Batch queue downloads (up to 10 links)</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Google image search &amp; direct URL download</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>MP4 &amp; MOV video export up to 4K (2160p)</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>WAV (48kHz) &amp; MP3 (320kbps) audio extraction</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Pause, resume &amp; stop active download controls</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Auto-import to Xentro Assets bin &amp; playhead insert</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-slate-400 dark:text-slate-500 font-black shrink-0">&#10005;</span>
+                <span class="line-through text-slate-400 dark:text-slate-500">Future updates for supported Premiere Pro versions</span>
               </li>
             </ul>
           </div>
 
-          <button type="button" onclick="triggerPlanAction('Download for Windows (Trial)')" class="w-full py-3 px-4 rounded-xl btn-secondary-glow font-extrabold text-xs cursor-pointer">
-            Download for Windows
-          </button>
+          <a href="https://xentros.gumroad.com/l/All_in_one_Downloader_Trial?wanted=true" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl btn-secondary-glow font-extrabold text-xs sm:text-sm text-center flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>Download for Windows</span>
+          </a>
         </div>
 
         <!-- PRO Card -->
         <div class="inner-well-alt p-6 flex flex-col justify-between gap-6 ring-2 ring-[#8609fb]/60">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
+          <div class="space-y-5">
+            <div class="flex items-start justify-between gap-2 min-h-[76px]">
               <div>
                 <div class="text-sm font-extrabold text-[#0F172A] dark:text-white">All in one Downloader PRO</div>
                 <div class="text-3xl font-black text-[#7701e4] dark:text-[#c084fc] mt-1">PRO Edition</div>
                 <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Unlimited access with no trial timer</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full btn-gradient text-[10px] font-extrabold uppercase">PRO</span>
+              <span class="px-2.5 py-1 rounded-full btn-gradient text-[10px] font-extrabold uppercase shrink-0">PRO</span>
             </div>
 
-            <ul class="space-y-2 text-xs font-semibold text-[#0F172A] dark:text-slate-200">
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Unlimited usage</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Single link fetch, preview &amp; section cut</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Batch queue (up to 10 links)</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Google image search &amp; direct download</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>MP4 / MOV / WAV / MP3 up to 4K (2160p)</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Pause, resume, stop &amp; insert into timeline</span></li>
-              <li class="flex items-center gap-2"><span class="text-emerald-500 font-black">&#10003;</span><span>Future updates for supported Premiere Pro versions</span></li>
+            <ul class="space-y-2.5 text-xs font-semibold text-[#0F172A] dark:text-slate-200 border-t border-purple-200/60 dark:border-purple-800/50 pt-4">
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 font-extrabold text-emerald-700 dark:text-emerald-400">Unlimited usage</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Single link metadata &amp; thumbnail fetch</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>In-panel proxy preview &amp; section cut trimmer</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Batch queue downloads (up to 10 links)</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Google image search &amp; direct URL download</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>MP4 &amp; MOV video export up to 4K (2160p)</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>WAV (48kHz) &amp; MP3 (320kbps) audio extraction</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Pause, resume &amp; stop active download controls</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Auto-import to Xentro Assets bin &amp; playhead insert</span>
+              </li>
+              <li class="flex items-center gap-2.5 min-h-[22px]">
+                <span class="text-emerald-500 font-black shrink-0">&#10003;</span>
+                <span>Future updates for supported Premiere Pro versions</span>
+              </li>
             </ul>
           </div>
 
-          <button type="button" onclick="triggerPlanAction('Download for Windows (PRO)')" class="w-full py-3 px-4 rounded-xl btn-gradient font-extrabold text-xs cursor-pointer">
-            Download for Windows
-          </button>
+          <a href="https://xentros.gumroad.com/l/All_in_one_Downloader_PRO?wanted=true" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl btn-gradient font-extrabold text-xs sm:text-sm text-center flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>Unlock PRO Version &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1186,18 +1364,21 @@
       </div>
 
       <div class="inner-well-grad p-3 sm:p-4">
-        <div class="floating-pill-card w-full aspect-video flex flex-col items-center justify-center text-center p-6 relative overflow-hidden">
-          <div class="w-16 h-16 rounded-2xl btn-gradient flex items-center justify-center text-white shadow-xl mb-4">
-            <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </div>
-          <h3 class="text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-white">
-            Tutorial Video Coming Soon
-          </h3>
-          <p class="text-xs sm:text-sm text-[#64748B] dark:text-[#CBD5E1] max-w-md mt-1.5 font-medium">
-            The full step-by-step Premiere Pro walkthrough video will be attached right here shortly.
-          </p>
+        <div class="floating-pill-card w-full aspect-video overflow-hidden relative bg-black">
+          <iframe
+            class="w-full h-full border-0"
+            src="https://www.youtube.com/embed/Gif0aZ6cgTw?rel=0&enablejsapi=1"
+            title="All in one Downloader — Premiere Pro Setup & Workflow Tutorial"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between gap-3 px-1 text-[11px] font-semibold text-[#64748B] dark:text-slate-400">
+          <span>Step-by-step installation &amp; timeline workflow walkthrough</span>
+          <a href="https://youtu.be/Gif0aZ6cgTw?si=OQ-08fFgXBcyBv4n" target="_blank" rel="noopener noreferrer" class="font-extrabold text-[#7701e4] dark:text-[#c084fc] hover:underline shrink-0">
+            Watch on YouTube &rarr;
+          </a>
         </div>
       </div>
     </section>
@@ -1529,8 +1710,86 @@
       carouselPausedByHover = false;
     }
 
+    const featurePageMeta = [
+      {
+        counter: '01 – 03 / 06',
+        caption: 'Features 01–03: Link Fetch, Proxy Preview & Section Cut, and Batch Queue'
+      },
+      {
+        counter: '04 – 06 / 06',
+        caption: 'Features 04–06: 4K Formats, Image Search & URL Import, and Auto Bin & Playhead Insert'
+      }
+    ];
+
+    let currentFeatPage = 0;
+    let featPausedByHover = false;
+    let featCarouselTimer = null;
+
+    function updateFeatureCarouselUI() {
+      const pages = document.querySelectorAll('.feat-page-slide');
+      const dots = document.querySelectorAll('.feat-page-dot');
+      const counter = document.getElementById('featCarouselCounter');
+      const caption = document.getElementById('featCarouselCaption');
+
+      pages.forEach((page, idx) => {
+        page.style.display = (idx === currentFeatPage) ? 'block' : 'none';
+      });
+
+      dots.forEach((dot, idx) => {
+        if (idx === currentFeatPage) {
+          dot.classList.remove('w-2.5', 'bg-purple-300/60', 'dark:bg-purple-800/80');
+          dot.classList.add('w-7', 'bg-[#7701e4]');
+        } else {
+          dot.classList.remove('w-7', 'bg-[#7701e4]');
+          dot.classList.add('w-2.5', 'bg-purple-300/60', 'dark:bg-purple-800/80');
+        }
+      });
+
+      if (counter && featurePageMeta[currentFeatPage]) {
+        counter.textContent = featurePageMeta[currentFeatPage].counter;
+      }
+      if (caption && featurePageMeta[currentFeatPage]) {
+        caption.textContent = featurePageMeta[currentFeatPage].caption;
+      }
+    }
+
+    function nextFeaturePage() {
+      currentFeatPage = (currentFeatPage + 1) % featurePageMeta.length;
+      updateFeatureCarouselUI();
+    }
+
+    function prevFeaturePage() {
+      currentFeatPage = (currentFeatPage - 1 + featurePageMeta.length) % featurePageMeta.length;
+      updateFeatureCarouselUI();
+    }
+
+    function goToFeaturePage(idx) {
+      currentFeatPage = idx;
+      updateFeatureCarouselUI();
+      startFeatureCarouselTimer();
+    }
+
+    function startFeatureCarouselTimer() {
+      clearInterval(featCarouselTimer);
+      featCarouselTimer = setInterval(() => {
+        if (!featPausedByHover) {
+          nextFeaturePage();
+        }
+      }, 5200);
+    }
+
+    function pauseFeatureAuto() {
+      featPausedByHover = true;
+    }
+
+    function resumeFeatureAuto() {
+      featPausedByHover = false;
+    }
+
     updateCarouselUI();
     startCarouselTimer();
+    updateFeatureCarouselUI();
+    startFeatureCarouselTimer();
   </script>
 </body>
 </html>
