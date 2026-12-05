@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xentro Studios — All-in-One Downloader PRO Checkout</title>
+  <style>
+    :root {
+      --rzp-blue: #0d6efd;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --dark-btn: #0b1120;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+      --err-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 12px 40px;
+    }
+
+    .checkout-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border);
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, #1a73e8 0%, #0b57d0 100%);
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .brand-info h1 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #e0f2fe;
+    }
+
+    .verified-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+
+    .body-content {
+      padding: 20px;
+    }
+
+    .product-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .product-strip .p-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .product-strip .p-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .product-strip .p-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--rzp-blue);
+    }
+
+    .upi-box {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+      background: #fcfdff;
+      text-align: center;
+    }
+
+    .upi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .upi-header span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .upi-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .qr-caption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .qr-frame {
+      display: inline-block;
+      padding: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 195px;
+      height: 195px;
+    }
+
+    .upi-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .upi-copy-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .copy-mini {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .copy-mini:hover {
+      background: #f8fafc;
+    }
+
+    .mobile-upi-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #bae6fd;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .mobile-upi-btn:hover {
+      background: #bae6fd;
+    }
+
+    .utr-section {
+      margin-top: 16px;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-msg.err {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid var(--err-border);
+    }
+
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 20px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+
+    .bottom-price {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bottom-price strong {
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .bottom-price span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .primary-cta {
+      flex: 1;
+      background: var(--dark-btn);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .primary-cta:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .primary-cta:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-shell">
+    <div class="top-bar">
+      <div class="brand-icon">X</div>
+      <div class="brand-info">
+        <h1>Xentro Studios</h1>
+        <div class="verified-pill">
+          <span class="verified-dot"></span>
+          Instant UPI Checkout
+        </div>
+      </div>
+    </div>
+
+    <div class="body-content">
+      <div class="product-strip">
+        <div>
+          <div class="p-name">All-in-One Downloader PRO</div>
+          <div class="p-sub">Instant Email Delivery + Invoice</div>
+        </div>
+        <div class="p-price">₹200</div>
+      </div>
+
+      <div class="section-label">1. Your Details</div>
+      <div class="field">
+        <label for="buyer-name">Full Name</label>
+        <input type="text" id="buyer-name" placeholder="Enter your name" required />
+      </div>
+      <div class="field">
+        <label for="buyer-email">Email Address (for Download &amp; Invoice)</label>
+        <input type="email" id="buyer-email" placeholder="you@example.com" required />
+      </div>
+
+      <div class="upi-box">
+        <div class="upi-header">
+          <span>2. Scan &amp; Pay ₹200</span>
+          <span class="upi-badge">Zero Extra Fee</span>
+        </div>
+
+        <div class="qr-caption">Scan with PhonePe, GPay, Paytm, or any UPI app</div>
+        <div class="qr-frame">
+          <img id="upi-qr-img" alt="UPI Payment QR Code" />
+        </div>
+
+        <div class="upi-copy-row">
+          <code id="upi-id-label">8248475629@ybl</code>
+          <button type="button" class="copy-mini" id="copy-upi">Copy UPI ID</button>
+        </div>
+
+        <a id="mobile-upi-link" class="mobile-upi-btn" href="#">Open UPI App (Mobile)</a>
+      </div>
+
+      <div class="utr-section">
+        <div class="section-label">3. Confirm &amp; Get Download</div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="buyer-utr">UPI Transaction ID / UTR (Optional)</label>
+          <input type="text" id="buyer-utr" placeholder="12-digit UTR number" />
+        </div>
+      </div>
+
+      <div id="status-msg" class="status-msg" role="status"></div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="bottom-price">
+        <strong>₹200</strong>
+        <span>One-time payment</span>
+      </div>
+      <button type="button" class="primary-cta" id="main-cta">I've Paid — Send Download</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      productName: "All-in-One Downloader PRO",
+      amount: "200",
+      currency: "INR",
+      upiId: "8248475629@ybl",
+      payeeName: "Xentro Studios",
+      note: "All-in-One Downloader PRO",
+      webhookUrl: "https://hook.eu1.make.com/1n3w5s218s81a3majqivunbqcdbicho5"
+    };
+
+    const upiParams =
+      `pa=${encodeURIComponent(CONFIG.upiId)}` +
+      `&pn=${encodeURIComponent(CONFIG.payeeName)}` +
+      `&am=${encodeURIComponent(CONFIG.amount)}` +
+      `&cu=${encodeURIComponent(CONFIG.currency)}` +
+      `&tn=${encodeURIComponent(CONFIG.note)}`;
+
+    const upiUri = `upi://pay?${upiParams}`;
+
+    document.getElementById("upi-qr-img").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUri)}`;
+
+    document.getElementById("mobile-upi-link").href = upiUri;
+
+    const nameInput = document.getElementById("buyer-name");
+    const emailInput = document.getElementById("buyer-email");
+    const utrInput = document.getElementById("buyer-utr");
+    const statusMsg = document.getElementById("status-msg");
+    const mainCta = document.getElementById("main-cta");
+
+    function showStatus(type, text) {
+      statusMsg.className = `status-msg ${type}`;
+      statusMsg.textContent = text;
+    }
+
+    document.getElementById("copy-upi").addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(CONFIG.upiId);
+        this.textContent = "Copied!";
+        setTimeout(() => { this.textContent = "Copy UPI ID"; }, 1600);
+      } catch {
+        this.textContent = CONFIG.upiId;
+      }
+    });
+
+    mainCta.addEventListener("click", async function () {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const utr = utrInput.value.trim() || "UPI-PAID";
+
+      if (!name || !email || !email.includes("@")) {
+        showStatus("err", "Please enter your Full Name and a valid Email Address (e.g., name@gmail.com).");
+        return;
+      }
+
+      mainCta.disabled = true;
+      mainCta.textContent = "Sending...";
+      showStatus("ok", "Sending your download link & invoice to " + email + "...");
+
+      const payload = {
+        product: CONFIG.productName,
+        amount: CONFIG.amount,
+        currency: CONFIG.currency,
+        upi_id: CONFIG.upiId,
+        name: name,
+        email: email,
+        utr: utr,
+        submitted_at: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(CONFIG.webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        showStatus("ok", "Success! Your All-in-One Downloader PRO link and invoice have been sent to " + email + ".");
+        mainCta.textContent = "Sent!";
+      } catch {
+        try {
+          await fetch(CONFIG.webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: JSON.stringify(payload)
+          });
+          showStatus("ok", "Success! Your All-in-One Downloader PRO link and invoice have been sent to " + email + ".");
+          mainCta.textContent = "Sent!";
+        } catch {
+          showStatus("err", "Could not reach the server. Please try again.");
+          mainCta.disabled = false;
+          mainCta.textContent = "I've Paid — Send Download";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
