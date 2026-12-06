@@ -43,7 +43,7 @@
       max-width: 430px;
       background: var(--card);
       border-radius: 16px;
-      overflow: hidden;
+      overflow: visible;
       box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
       border: 1px solid var(--border);
     }
@@ -55,6 +55,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      border-radius: 15px 15px 0 0;
     }
 
     .brand-icon {
@@ -140,6 +141,7 @@
 
     .field {
       margin-bottom: 12px;
+      position: relative;
     }
 
     .field label {
@@ -148,6 +150,22 @@
       font-weight: 600;
       color: #475569;
       margin-bottom: 5px;
+    }
+
+    .req-star {
+      color: #dc2626;
+      margin-left: 2px;
+    }
+
+    .label-with-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .label-with-info label {
+      margin-bottom: 0;
     }
 
     .field input {
@@ -164,6 +182,105 @@
 
     .field input:focus {
       border-color: var(--rzp-blue);
+    }
+
+    /* Light-themed Info Hover Tooltip beside Transaction ID */
+    .info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .info-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0b57d0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .info-btn:hover,
+    .info-wrap.open .info-btn {
+      background: #eff6ff;
+      border-color: #1a73e8;
+    }
+
+    .tooltip-card {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      width: 290px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .info-wrap:hover .tooltip-card,
+    .info-wrap:focus-within .tooltip-card,
+    .info-wrap.open .tooltip-card {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .tooltip-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0b57d0;
+      margin-bottom: 4px;
+    }
+
+    .tooltip-desc {
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 9px;
+    }
+
+    .tooltip-video-wrap {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .tooltip-video-wrap video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 230px;
+      object-fit: contain;
+    }
+
+    .tooltip-fallback {
+      display: none;
+      padding: 10px;
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.45;
+      text-align: left;
+      background: #f8fafc;
     }
 
     .upi-box {
@@ -274,6 +391,12 @@
       margin-top: 16px;
     }
 
+    .gate-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
     .status-msg {
       display: none;
       margin-top: 12px;
@@ -305,6 +428,7 @@
       padding: 14px 20px;
       background: #ffffff;
       border-top: 1px solid var(--border);
+      border-radius: 0 0 15px 15px;
     }
 
     .bottom-price {
@@ -332,7 +456,7 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
     .primary-cta:hover:not(:disabled) {
@@ -340,8 +464,16 @@
     }
 
     .primary-cta:disabled {
-      opacity: 0.6;
+      background: #cbd5e1;
+      color: #64748b;
+      opacity: 1;
       cursor: not-allowed;
+    }
+
+    @media (max-width: 460px) {
+      .tooltip-card {
+        width: 260px;
+      }
     }
   </style>
 </head>
@@ -362,19 +494,19 @@
       <div class="product-strip">
         <div>
           <div class="p-name">All-in-One Downloader PRO</div>
-          <div class="p-sub">Instant Email Delivery + Invoice</div>
+          <div class="p-sub">Direct Download via Verified Email</div>
         </div>
         <div class="p-price">₹200</div>
       </div>
 
       <div class="section-label">1. Your Details</div>
       <div class="field">
-        <label for="buyer-name">Full Name</label>
-        <input type="text" id="buyer-name" placeholder="Enter your name" required />
+        <label for="buyer-name">Full Name<span class="req-star">*</span></label>
+        <input type="text" id="buyer-name" placeholder="Enter your name" autocomplete="name" required />
       </div>
       <div class="field">
-        <label for="buyer-email">Email Address (for Download &amp; Invoice)</label>
-        <input type="email" id="buyer-email" placeholder="you@example.com" required />
+        <label for="buyer-email">Email Address (for Direct Download)<span class="req-star">*</span></label>
+        <input type="email" id="buyer-email" placeholder="you@example.com" autocomplete="email" required />
       </div>
 
       <div class="upi-box">
@@ -399,8 +531,42 @@
       <div class="utr-section">
         <div class="section-label">3. Confirm &amp; Get Download</div>
         <div class="field" style="margin-bottom:0;">
-          <label for="buyer-utr">UPI Transaction ID / UTR (Optional)</label>
-          <input type="text" id="buyer-utr" placeholder="12-digit UTR number" />
+          <div class="label-with-info">
+            <label for="buyer-utr">UPI Transaction ID / UTR<span class="req-star">*</span></label>
+            <div class="info-wrap" id="utr-info-wrap">
+              <button
+                type="button"
+                class="info-btn"
+                id="utr-info-btn"
+                aria-label="How to find your Transaction ID or UTR"
+                aria-expanded="false"
+              >
+                i
+              </button>
+              <div class="tooltip-card" role="tooltip">
+                <div class="tooltip-title">How to Copy Transaction ID / UTR</div>
+                <div class="tooltip-desc">
+                  Open your UPI payment receipt, scroll to <strong>Transfer Details</strong>, and copy the <strong>Transaction ID</strong> or <strong>12-digit UTR</strong>.
+                </div>
+                <div class="tooltip-video-wrap">
+                  <video
+                    id="utr-tutorial-video"
+                    src="/Copying_transaction_ID_from_receipt_e4bd4669.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                  <div class="tooltip-fallback" id="utr-video-fallback">
+                    Open your UPI app &rarr; tap the ₹200 receipt &rarr; scroll to <strong>Transfer Details</strong> &rarr; copy the 12-digit UTR or Transaction ID.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <input type="text" id="buyer-utr" placeholder="Paste Transaction ID or 12-digit UTR" required />
+          <div class="gate-hint" id="gate-hint">Fill all 3 required fields to enable the Download button.</div>
         </div>
       </div>
 
@@ -412,7 +578,7 @@
         <strong>₹200</strong>
         <span>One-time payment</span>
       </div>
-      <button type="button" class="primary-cta" id="main-cta">I've Paid — Send Download</button>
+      <button type="button" class="primary-cta" id="main-cta" disabled>Download</button>
     </div>
   </div>
 
@@ -445,12 +611,78 @@
     const emailInput = document.getElementById("buyer-email");
     const utrInput = document.getElementById("buyer-utr");
     const statusMsg = document.getElementById("status-msg");
+    const gateHint = document.getElementById("gate-hint");
     const mainCta = document.getElementById("main-cta");
+
+    const utrInfoWrap = document.getElementById("utr-info-wrap");
+    const utrInfoBtn = document.getElementById("utr-info-btn");
+    const utrVideo = document.getElementById("utr-tutorial-video");
+    const utrVideoFallback = document.getElementById("utr-video-fallback");
+
+    let isSubmitting = false;
+    let isSubmitted = false;
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+
+    function checkFieldsValid() {
+      const nameOk = nameInput.value.trim().length >= 2;
+      const emailOk = isValidEmail(emailInput.value.trim());
+      const utrOk = utrInput.value.trim().length >= 10;
+      return nameOk && emailOk && utrOk;
+    }
+
+    function updateButtonState() {
+      if (isSubmitting || isSubmitted) {
+        mainCta.disabled = true;
+        return;
+      }
+      const valid = checkFieldsValid();
+      mainCta.disabled = !valid;
+      gateHint.style.display = valid ? "none" : "block";
+    }
+
+    [nameInput, emailInput, utrInput].forEach((input) => {
+      input.addEventListener("input", updateButtonState);
+      input.addEventListener("change", updateButtonState);
+      input.addEventListener("blur", updateButtonState);
+    });
+
+    updateButtonState();
 
     function showStatus(type, text) {
       statusMsg.className = `status-msg ${type}`;
       statusMsg.textContent = text;
     }
+
+    // Tooltip hover/tap + video playback handling
+    utrInfoWrap.addEventListener("mouseenter", () => {
+      if (utrVideo && utrVideo.paused) {
+        utrVideo.play().catch(() => {});
+      }
+    });
+
+    utrInfoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = utrInfoWrap.classList.toggle("open");
+      utrInfoBtn.setAttribute("aria-expanded", String(open));
+      if (open && utrVideo) {
+        utrVideo.play().catch(() => {});
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!utrInfoWrap.contains(e.target)) {
+        utrInfoWrap.classList.remove("open");
+        utrInfoBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    utrVideo.addEventListener("error", () => {
+      utrVideo.style.display = "none";
+      utrVideoFallback.style.display = "block";
+    });
 
     document.getElementById("copy-upi").addEventListener("click", async function () {
       try {
@@ -463,18 +695,20 @@
     });
 
     mainCta.addEventListener("click", async function () {
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim();
-      const utr = utrInput.value.trim() || "UPI-PAID";
-
-      if (!name || !email || !email.includes("@")) {
-        showStatus("err", "Please enter your Full Name and a valid Email Address (e.g., name@gmail.com).");
+      if (!checkFieldsValid()) {
+        showStatus("err", "Please enter your Full Name, a valid Email Address, and your UPI Transaction ID / UTR.");
+        updateButtonState();
         return;
       }
 
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const utr = utrInput.value.trim();
+
+      isSubmitting = true;
       mainCta.disabled = true;
-      mainCta.textContent = "Sending...";
-      showStatus("ok", "Sending your download link & invoice to " + email + "...");
+      mainCta.textContent = "Submitting...";
+      showStatus("ok", "Submitting your payment details for verification...");
 
       const payload = {
         product: CONFIG.productName,
@@ -484,6 +718,7 @@
         name: name,
         email: email,
         utr: utr,
+        status: "PENDING",
         submitted_at: new Date().toISOString()
       };
 
@@ -494,8 +729,9 @@
           body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        showStatus("ok", "Success! Your All-in-One Downloader PRO link and invoice have been sent to " + email + ".");
-        mainCta.textContent = "Sent!";
+        isSubmitted = true;
+        showStatus("ok", "Submitted! Once your Transaction ID is verified, your All-in-One Downloader PRO download link will be sent to " + email + ".");
+        mainCta.textContent = "Submitted";
       } catch {
         try {
           await fetch(CONFIG.webhookUrl, {
@@ -504,12 +740,14 @@
             headers: { "Content-Type": "text/plain;charset=UTF-8" },
             body: JSON.stringify(payload)
           });
-          showStatus("ok", "Success! Your All-in-One Downloader PRO link and invoice have been sent to " + email + ".");
-          mainCta.textContent = "Sent!";
+          isSubmitted = true;
+          showStatus("ok", "Submitted! Once your Transaction ID is verified, your All-in-One Downloader PRO download link will be sent to " + email + ".");
+          mainCta.textContent = "Submitted";
         } catch {
+          isSubmitting = false;
           showStatus("err", "Could not reach the server. Please try again.");
-          mainCta.disabled = false;
-          mainCta.textContent = "I've Paid — Send Download";
+          mainCta.textContent = "Download";
+          updateButtonState();
         }
       }
     });
