@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
   <!-- Instant Theme Script to Prevent Screen Flash -->
   <script>
     try {
-      if (localStorage.getItem('xentro_theme') === 'light') {
+      if (localStorage.getItem('xentro_theme') !== 'dark') {
         document.documentElement.classList.remove('dark');
       } else {
         document.documentElement.classList.add('dark');
@@ -35,7 +35,7 @@
   </script>
 
   <meta name="description" content="All in one Downloader by Xentro Studios: a docked Premiere Pro panel to fetch, preview, trim and import online video, audio and images straight to your timeline.">
-  <meta name="theme-color" content="#0b0914">
+  <meta name="theme-color" content="#f6f5fb">
   <meta property="og:title" content="All in one Downloader by Xentro Studios">
   <meta property="og:description" content="Fetch, preview, trim and import straight to your Premiere Pro timeline.">
   <link rel="icon" type="image/png" href="x-mark.png">
